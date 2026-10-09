@@ -1340,3 +1340,34 @@ html[data-theme="dark"] .article-figure img { filter: brightness(.9) contrast(1.
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Full citation fields share the archive's light and dark theme tokens. */
+.archive-page .clean .publication-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.archive-page .clean .publication-title a {
+  color: var(--ink);
+  border-bottom: 0;
+}
+.archive-page .clean .publication-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.archive-page .publication-authors,
+.archive-page .publication-reference,
+.archive-page .publication-doi {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.archive-page .publication-authors { color: var(--ink-soft); }
+.archive-page .publication-reference { color: var(--ink); }
+.archive-page .publication-doi { margin-bottom: 0; }
+.archive-page .publication-reference em { font-style: italic; font-weight: 400; }
+@media (max-width: 600px) {
+  .archive-page .scrollbox .clean { padding-inline: 18px; }
+  .archive-page .clean .publication-title { font-size: 19px; }
+}
