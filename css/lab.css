@@ -56,10 +56,12 @@ a {
 
 a:hover { color: var(--oxide); }
 
-a:focus-visible {
-  outline: 3px solid rgba(141, 65, 46, .45);
+:where(a, button, input, select, summary):focus-visible {
+  outline: 3px solid var(--oxide);
   outline-offset: 4px;
 }
+
+[hidden] { display: none !important; }
 
 img { max-width: 100%; }
 
@@ -97,8 +99,12 @@ main,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 36px;
+  gap: 24px;
 }
+
+.header-inner > * { min-width: 0; }
+.identity { flex-shrink: 0; }
+.menu-toggle { display: none; }
 
 .identity {
   display: inline-flex;
@@ -131,13 +137,17 @@ main,
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 24px;
+  gap: 10px 16px;
+  flex-wrap: wrap;
   font-size: 13px;
   font-weight: 650;
   letter-spacing: .035em;
 }
 
 .site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -212,6 +222,21 @@ h1 {
   font-size: 14px;
   font-weight: 700;
 }
+
+.hero h1 { max-width: 17ch; font-size: clamp(46px, 5.3vw, 72px); line-height: 1.06; }
+.hero-actions { align-items: center; gap: 14px 24px; }
+.hero-actions > a { min-height: 44px; display: inline-flex; align-items: center; }
+.action-link {
+  gap: 14px;
+  padding: 13px 18px;
+  border: 1px solid var(--ink);
+  color: var(--paper);
+  background: var(--ink);
+  text-decoration: none;
+}
+.action-link:hover { color: var(--paper); background: var(--oxide-dark); border-color: var(--oxide-dark); }
+.action-link-secondary { color: var(--ink); background: transparent; }
+.action-link-secondary:hover { color: var(--oxide-dark); background: var(--paper-deep); }
 
 .workflow-figure {
   margin: 0;
@@ -722,8 +747,18 @@ h1 {
   margin-bottom: 54px;
 }
 
+.pub-page-actions a { min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; }
+.archive-list-title { margin-bottom: 8px; font-family: var(--serif); font-size: 32px; font-weight: 500; }
+.archive-help { color: var(--ink-soft); font-size: 14px; }
+.archive-page .filterbar label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 650; }
+.archive-page .filterbar > div { min-width: 0; }
+.filter-actions { display: flex; align-items: center; }
+.publication-count { margin-bottom: 20px; color: var(--ink-soft); font-size: 14px; }
+.publication-empty { margin-bottom: 28px; padding: 24px; border-left: 3px solid var(--oxide); background: var(--paper-deep); }
+.preprint-count { margin-left: 12px; font-family: var(--sans); font-size: 13px; color: var(--ink-soft); }
+
 .archive-page .btn {
-  min-height: 0;
+  min-height: 44px;
   padding: 10px 15px;
   border: 1px solid var(--ink);
   border-radius: 0;
@@ -738,7 +773,7 @@ h1 {
 }
 
 .archive-page .btn:hover {
-  color: var(--white);
+  color: var(--paper);
   background: var(--ink);
   transform: none;
   text-decoration: none;
@@ -799,8 +834,8 @@ h1 {
 }
 
 .archive-page .scrollbox {
-  max-height: min(68vh, 760px);
-  overflow: auto;
+  max-height: none;
+  overflow: visible;
   border: 1px solid var(--line-dark);
   border-radius: 0;
   background: var(--white);
@@ -1167,6 +1202,18 @@ html[data-theme="dark"] {
 .theme-toggle:hover { color: var(--oxide); border-color: var(--oxide); }
 .theme-toggle:focus-visible { outline: 3px solid color-mix(in srgb, var(--oxide) 45%, transparent); outline-offset: 3px; }
 
+.menu-toggle {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-dark);
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
 /* Long-form research pages */
 .research-page { padding-bottom: 92px; }
 
@@ -1269,6 +1316,12 @@ html[data-theme="dark"] .article-figure img { filter: brightness(.9) contrast(1.
   .site-header { position: static; }
   .header-inner { padding: 16px 0; align-items: flex-start; }
   .site-header nav { max-width: 480px; gap: 12px 18px; flex-wrap: wrap; }
+  .site-header.nav-ready .header-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .site-header.nav-ready .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .site-header.nav-ready nav { display: none; grid-column: 1 / -1; max-width: none; width: 100%; }
+  .site-header.nav-ready.nav-open nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; padding: 12px 0 4px; border-top: 1px solid var(--line); }
+  .site-header.nav-ready nav a { padding: 6px 0; }
+  .site-header.nav-ready .theme-toggle { justify-self: start; }
   .hero { min-height: auto; grid-template-columns: 1fr; }
   .workflow-figure { max-width: 660px; }
   .section-intro { grid-template-columns: 1fr; gap: 20px; }
@@ -1296,6 +1349,7 @@ html[data-theme="dark"] .article-figure img { filter: brightness(.9) contrast(1.
   .header-inner { display: grid; gap: 16px; }
   .site-header nav { justify-content: flex-start; font-size: 12px; }
   .hero { padding: 62px 0 70px; gap: 48px; }
+  .hero h1 { font-size: clamp(40px, 11vw, 60px); }
   h1 { font-size: clamp(44px, 15vw, 66px); }
   .section { padding: 76px 0; }
   .theme-list li,
@@ -1370,4 +1424,15 @@ html[data-theme="dark"] .article-figure img { filter: brightness(.9) contrast(1.
 @media (max-width: 600px) {
   .archive-page .scrollbox .clean { padding-inline: 18px; }
   .archive-page .clean .publication-title { font-size: 19px; }
+}
+
+@media print {
+  body { color: #000; background: #fff; font-size: 11pt; }
+  body::before, .site-header, .skip-link, .filterbar, .pub-page-actions, .publication-count, .site-footer { display: none !important; }
+  main { width: 100%; }
+  .archive-main { padding: 0; }
+  .archive-page .scrollbox, .archive-page .archive-panel { border: 0; background: transparent; }
+  .archive-page .clean { padding-inline: 0; }
+  .publication-entry { break-inside: avoid; }
+  .archive-page .publication-title, .archive-page .publication-title a, .archive-page .publication-reference, .archive-page .publication-authors, .archive-page .publication-doi { color: #000; }
 }
